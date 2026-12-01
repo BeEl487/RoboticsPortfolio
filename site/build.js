@@ -100,10 +100,13 @@ const pages = [
     hero: "vex-iq/stacking-demo-poster.jpg",
   },
   {
-    slug: "ftc", file: "FTC Journey.md",
-    title: "FTC", tag: "Sydney North Qualifier 2025",
-    deck: "DECODE season - Innovate Award 1st place (Bluey, 11144) and Inspire Award 2nd place (18306).",
-    hero: "ftc/field-action.jpg",
+    slug: "ftc", file: "FTC Journey.md", split: "h1",
+    title: "FTC", tag: "Team 11143 Barker Yellowbacks · 2026–27",
+    deck: "Captain and lead designer of a swerve robot with an auto-aiming shooter; I designed the intake and transition. Inspire Award 1st place and Winning Alliance at the Macquarie Park qualifier.",
+    hero: "ftc/yellowbacks/robot-pit.jpg",
+    videos: {
+      "The robot": [{ src: "ftc/yellowbacks/match.mp4", poster: "ftc/yellowbacks/match-poster.jpg", label: "11143 running on the field" }],
+    },
   },
 ];
 
@@ -294,6 +297,7 @@ function buildIndex() {
         <li><strong>VEX Australian Nationals winner</strong> with Whisper, as team captain and lead designer (2024).</li>
         <li><strong>FRC Curie Division champion</strong> and Einstein, with 8613. Also Hopper Division champion with 4613.</li>
         <li><strong>Southern Cross Regional champion</strong> and Industrial Design Award, FRC 8613.</li>
+        <li><strong>FTC Inspire Award, 1st place</strong> and Winning Alliance at the Macquarie Park qualifier, as captain and lead designer of 11143 (2026).</li>
         <li><strong>VEX IQ:</strong> Barker League champion, then 27th of 420 at the 2024 World Championship.</li>
         <li><strong>YouTube:</strong> 69,000 views, featured on Hackaday and Hackster.io.</li>
       </ul>

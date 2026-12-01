@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>FTC - Brandon Lai</title>
-<meta name="description" content="DECODE season - Innovate Award 1st place (Bluey, 11144) and Inspire Award 2nd place (18306)." />
+<meta name="description" content="Captain and lead designer of a swerve robot with an auto-aiming shooter; I designed the intake and transition. Inspire Award 1st place and Winning Alliance at the Macquarie Park qualifier." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400&display=swap" />
-<link rel="stylesheet" href="../style.css?v=20282b91" />
+<link rel="stylesheet" href="../style.css?v=a4f651a6" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,17 +26,155 @@
   <article class="case">
     <header class="case-head">
       <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>FTC</span></nav>
-      <p class="case-tag">Sydney North Qualifier 2025</p>
+      <p class="case-tag">Team 11143 Barker Yellowbacks · 2026–27</p>
       <h1>FTC</h1>
-      <p class="case-deck">DECODE season - Innovate Award 1st place (Bluey, 11144) and Inspire Award 2nd place (18306).</p>
+      <p class="case-deck">Captain and lead designer of a swerve robot with an auto-aiming shooter; I designed the intake and transition. Inspire Award 1st place and Winning Alliance at the Macquarie Park qualifier.</p>
       
     </header>
-    <figure class="case-hero"><img src="../images/ftc/field-action.jpg" alt="FTC" /></figure>
-    <div class="case-intro prose"><p>At the <strong>Sydney North Qualifier 2025</strong>, in the DECODE game, our teams won two awards.</p>
+    <figure class="case-hero"><img src="../images/ftc/yellowbacks/robot-pit.jpg" alt="FTC" /></figure>
+    <div class="case-intro prose"><p>Two Barker FTC teams. This season I am captain and lead designer of <strong>11143 Barker Yellowbacks</strong>: a small, light swerve robot that collects pollen at the front and launches it from a rear shooter that aims itself. Last season&#39;s <strong>Bluebacks</strong> results are at the end.</p>
+</div>
+    <nav class="steps-nav" aria-label="On this page"><ol><li><a href="#step-1">Barker Yellowbacks (11143): 2026-27 season</a></li><li><a href="#step-2">The robot</a></li><li><a href="#step-3">Swerve drivetrain</a></li><li><a href="#step-4">Intake and shooter</a></li><li><a href="#step-5">Code, simulation and auto-aim</a></li><li><a href="#step-6">Autonomous</a></li><li><a href="#step-7">Problems and fixes</a></li><li><a href="#step-8">Outreach</a></li><li><a href="#step-9">Barker Bluebacks: DECODE 2025</a></li></ol></nav>
+    <div class="steps">
+      <section class="step" id="step-1">
+        <div class="step-num" aria-hidden="true">01</div>
+        <div class="step-body">
+          <h2>Barker Yellowbacks (11143): 2026-27 season</h2>
+          <div class="prose"><p><strong>My role</strong></p>
+<ul>
+<li>Team captain.</li>
+<li>Lead designer: robot layout and CAD, with three others on CAD.</li>
+<li>I designed the <strong>intake and the transition</strong>, which carries pollen from the intake up to the shooter.</li>
+<li>Electrical and assembly. After our first event I helped redo all the wiring.</li>
+<li>Outreach: I teach Darkinjung students and mentor their VEX team.</li>
+</ul>
+<p><strong>Results so far</strong></p>
+<ul>
+<li><strong>Wollongong qualifier:</strong> 2-3-1, 7th of 10. <strong>Think Award.</strong></li>
+<li><strong>Macquarie Park qualifier:</strong> 4-2-0, 5th of 16. <strong>Inspire Award, 1st place</strong>, and <strong>Winning Alliance</strong>, 3-0 in the playoffs.</li>
+<li><strong>Next:</strong> Nationals on 5-6 December. Goal: qualify for Worlds.</li>
+</ul>
+<ul class="glance"><li><b>1st</b><span>Inspire Award, Macquarie</span></li><li><b>3-0</b><span>playoffs, Winning Alliance</span></li><li><b>6.5 kg</b><span>robot weight</span></li><li><b>250 cm/s</b><span>measured top speed</span></li></ul><p><a class="button" href="../images/ftc/yellowbacks/11143-Engineering-Portfolio.pdf" download>Download our engineering portfolio (PDF, 16 pages)</a></p><div class="fig-grid "><figure><img src="../images/ftc/yellowbacks/team.jpg" alt="The 11143 team with the robot and both awards" loading="lazy" /><figcaption>The team at Macquarie Park</figcaption></figure><figure><img src="../images/ftc/yellowbacks/robot-awards.jpg" alt="The robot with the Inspire Award and Winning Alliance plaques" loading="lazy" /><figcaption>Inspire Award 1st place and Winning Alliance</figcaption></figure></div>
+</div>
+          
+        </div>
+      </section>
+      <section class="step" id="step-2">
+        <div class="step-num" aria-hidden="true">02</div>
+        <div class="step-body">
+          <h2>The robot</h2>
+          <div class="prose"><p>Pollen goes in at the front, up the transition, and out of the rear shooter. Every choice came from what the game rewards: the 20-point HIVE TIP, scored by launching into the goal.</p>
+<ul>
+<li><strong>Very small frame:</strong> easier to get away from defence.</li>
+<li><strong>Swerve drive:</strong> we can drive one way while the shooter faces the goal, and lock the wheels in an X.</li>
+<li><strong>Rear-facing shooter:</strong> launch straight after collecting along the wall, without turning round.</li>
+<li><strong>Light:</strong> 6.5 kg, so it moves quickly.</li>
+</ul>
+<figure class="fig"><img src="../images/ftc/yellowbacks/robot-overview.jpg" alt="Labelled CAD of the robot: intake, transition, shooter, swerve pod, flower mechanism" loading="lazy" /><figcaption>The robot in CAD, with each subsystem labelled.</figcaption></figure><figure class="fig" style="max-width:22rem"><img src="../images/ftc/yellowbacks/field-queue.jpg" alt="11143 waiting at the field next to another robot" loading="lazy" /><figcaption>Queued for a match.</figcaption></figure>
+</div>
+          <div class="video-grid"><figure><video controls preload="none" poster="../images/ftc/yellowbacks/match-poster.jpg"><source src="../images/ftc/yellowbacks/match.mp4" type="video/mp4" /></video><figcaption>11143 running on the field</figcaption></figure></div>
+        </div>
+      </section>
+      <section class="step" id="step-3">
+        <div class="step-num" aria-hidden="true">03</div>
+        <div class="step-body">
+          <h2>Swerve drivetrain</h2>
+          <div class="prose"><p>We chose swerve over mecanum. Every wheel keeps full grip in any direction, so it is faster and pushes harder.</p>
+<ul>
+<li><strong>V1</strong> was our first swerve. It steered in servo mode, so the pods drifted out of line, and it was heavy and stiff.</li>
+<li><strong>V2</strong> adds an <strong>absolute encoder</strong> in every pod. It knows each wheel&#39;s true angle as soon as it turns on.</li>
+<li>Four odometry pods and the IMU track position. Swerve wheels slip, so we do not trust the drive encoders.</li>
+<li>A pod swaps out in <strong>3 minutes</strong>. Pushed in X-lock, the robot <strong>did not move</strong>.</li>
+</ul>
+<figure class="fig"><img src="../images/ftc/yellowbacks/swerve-versions.jpg" alt="Swerve V1 and V2 compared" loading="lazy" /><figcaption>Swerve V1 to V2.</figcaption></figure><figure class="fig" style="max-width:28rem"><img src="../images/ftc/yellowbacks/swerve-pod.jpg" alt="Labelled swerve pod CAD" loading="lazy" /><figcaption>One pod: drive motor, steering gears and angle sensor.</figcaption></figure>
+</div>
+          
+        </div>
+      </section>
+      <section class="step" id="step-4">
+        <div class="step-num" aria-hidden="true">04</div>
+        <div class="step-body">
+          <h2>Intake and shooter</h2>
+          <div class="prose"><p><strong>Intake and transition (my design):</strong> mecanum rollers pull pollen in. Gecko wheels carry it up polycarbonate ramps. Small 32 mm wheels at the top add less backspin than 48 mm ones. It holds 4 pollen, the rule maximum, with <strong>0 jams in 20 pickups</strong>.</p>
+<p><strong>Shooter:</strong> we went through four versions.</p>
+<ul>
+<li><strong>V1 and V2, turrets:</strong> aimed without turning, but too slow to tune and build. We cut the turret on 10 October.</li>
+<li><strong>V3, fixed:</strong> simple, but the flywheel only touched one side, so pollen left spinning. <strong>1 in 4</strong> went in.</li>
+<li><strong>V4, counter rollers:</strong> two 27 mm rollers spin against the 63.5 mm flywheel, geared from its shaft so the surface speeds always match. Now <strong>3-4 in 4</strong> go in, with no extra motor.</li>
+</ul>
+<p>A servo sets the hood angle from 33.6 to 67 degrees. The flower mechanism, based on a VEX Push Back match loader, empties the flower in under a second.</p>
+<figure class="fig"><img src="../images/ftc/yellowbacks/shooter-versions.jpg" alt="Shooter versions V1 to V4" loading="lazy" /><figcaption>Four shooter versions.</figcaption></figure><figure class="fig"><img src="../images/ftc/yellowbacks/shooter-v4.jpg" alt="Labelled CAD of the V4 shooter with counter rollers" loading="lazy" /><figcaption>V4: the flywheel and counter rollers.</figcaption></figure><div class="fig-grid tall"><figure><img src="../images/ftc/yellowbacks/intake-path.jpg" alt="Pollen path through the intake and transition" loading="lazy" /><figcaption>The pollen path</figcaption></figure><figure><img src="../images/ftc/yellowbacks/flower.jpg" alt="The flower mechanism at the front of the robot" loading="lazy" /><figcaption>The flower mechanism</figcaption></figure></div>
+</div>
+          
+        </div>
+      </section>
+      <section class="step" id="step-5">
+        <div class="step-num" aria-hidden="true">05</div>
+        <div class="step-body">
+          <h2>Code, simulation and auto-aim</h2>
+          <div class="prose"><ul>
+<li><strong>Same code on the robot and a laptop.</strong> Behaviour code is written once. Only one layer touches hardware, so a simulator can fake it. We ran our autonomous before the robot was finished. 24 desktop tests pass.</li>
+<li><strong>Log everything.</strong> Every loop logs 785 values, and any run can be replayed in 3D.</li>
+<li><strong>Knowing where we are:</strong> odometry, plus a rear camera reading AprilTags, fused by an extended Kalman filter.</li>
+<li><strong>Aiming while moving:</strong> the robot aims from where it will be 0.4 s from now, because sensors and motors lag.</li>
+<li><strong>Shot table:</strong> measured shots, interpolated, beat a physics solver that needed drag and spin we could not measure.</li>
+<li><strong>Flywheel:</strong> feedforward plus PI. A ball only feeds when the wheel is within 35 rpm of target.</li>
+</ul>
+<p>On the robot: <strong>3 of 3</strong> scored standing still, <strong>2 of 3</strong> while moving.</p>
+<div class="fig-grid tall"><figure><img src="../images/ftc/yellowbacks/log-replay.jpg" alt="A logged run replayed in 3D" loading="lazy" /><figcaption>A logged run replayed in 3D</figcaption></figure><figure><img src="../images/ftc/yellowbacks/aim-vector.jpg" alt="Aiming diagram: aim from where the robot will be in 0.4 s" loading="lazy" /><figcaption>Aiming ahead of the robot</figcaption></figure><figure><img src="../images/ftc/yellowbacks/flywheel-log.jpg" alt="Flywheel speed log: target, measured speed and power" loading="lazy" /><figcaption>Flywheel log: each dip is a ball leaving</figcaption></figure></div>
+</div>
+          
+        </div>
+      </section>
+      <section class="step" id="step-6">
+        <div class="step-num" aria-hidden="true">06</div>
+        <div class="step-body">
+          <h2>Autonomous</h2>
+          <div class="prose"><p>At Wollongong we had <strong>no autonomous</strong>. We tuned localisation, ran the route in the simulator, then started simple: one HIVE TIP and park, <strong>25 points, every match</strong>. Next is the full route: two match loads and two HIVE TIPs for <strong>45 points</strong>.</p>
+<figure class="fig" style="max-width:26rem"><img src="../images/ftc/yellowbacks/auto-route.jpg" alt="The full autonomous route drawn on the field" loading="lazy" /><figcaption>The full 45-point route.</figcaption></figure>
+</div>
+          
+        </div>
+      </section>
+      <section class="step" id="step-7">
+        <div class="step-num" aria-hidden="true">07</div>
+        <div class="step-body">
+          <h2>Problems and fixes</h2>
+          <div class="prose"><ul>
+<li><strong>No autonomous at Wollongong:</strong> localisation was not ready. Now tip and park works every match.</li>
+<li><strong>Backspin:</strong> 1 in 4 shots. Counter rollers made it 3-4 in 4.</li>
+<li><strong>Brownouts and loose wiring:</strong> batteries are now numbered and charged in rotation. We redid all the wiring with more room, and hot-glued every connector.</li>
+<li><strong>Friction:</strong> new belt sizes and WD-40 in the transition, silicone grease in the swerve pods.</li>
+<li><strong>Intake pulleys rounding out:</strong> a set screw onto the D-profile shaft, before Nationals.</li>
+</ul>
+</div>
+          
+        </div>
+      </section>
+      <section class="step" id="step-8">
+        <div class="step-num" aria-hidden="true">08</div>
+        <div class="step-body">
+          <h2>Outreach</h2>
+          <div class="prose"><ul>
+<li><strong>Darkinjung students:</strong> six of us have run about <strong>15 sessions for over 20 students</strong> since February 2026. Their new teams won Skills, Teamwork Champion and Excellence awards.</li>
+<li><strong>Mentoring:</strong> three of us mentor the Darkinjung Maliyan VEX team, and refereed the Barker VEX competition on 14 November.</li>
+<li><strong>Round Square:</strong> our team ran robot demos for over <strong>1,500 people from 32 countries</strong>.</li>
+</ul>
+<figure class="fig"><img src="../images/ftc/yellowbacks/round-square.jpg" alt="Robotics showcase at the Round Square conference" loading="lazy" /><figcaption>Our robotics showcase at Round Square.</figcaption></figure>
+</div>
+          
+        </div>
+      </section>
+      <section class="step" id="step-9">
+        <div class="step-num" aria-hidden="true">09</div>
+        <div class="step-body">
+          <h2>Barker Bluebacks: DECODE 2025</h2>
+          <div class="prose"><p>At the <strong>Sydney North Qualifier 2025</strong>, in the DECODE game, our teams won two awards.</p>
 <ul class="glance"><li><b>1st</b><span>Innovate Award, Bluey (11144)</span></li><li><b>2nd</b><span>Inspire Award (18306)</span></li></ul><figure class="fig"><img src="../images/ftc/field-action.jpg" alt="Bluey, team 11144, on the field." loading="lazy" /><figcaption>Bluey, team 11144, on the field.</figcaption></figure><div class="fig-grid "><figure><img src="../images/ftc/robots-awards.jpg" alt="The robots with their award plaques" loading="lazy" /><figcaption>The robots with their award plaques</figcaption></figure><figure><img src="../images/ftc/team-photo.jpg" alt="The team" loading="lazy" /><figcaption>The team</figcaption></figure></div>
 </div>
-    
-    <div class="steps">
+          
+        </div>
+      </section>
     </div>
     <nav class="case-foot" aria-label="More work">
       <a href="../index.html#work">All work</a>
