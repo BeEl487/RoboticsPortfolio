@@ -101,7 +101,7 @@ const pages = [
   },
   {
     slug: "ftc", file: "FTC Journey.md", split: "h1",
-    title: "FTC", tag: "Team 11143 Barker Yellowbacks · 2026–27",
+    title: "FTC", tag: "Team 11143 Barker Yellowbacks",
     deck: "Captain and lead designer of a swerve robot with an auto-aiming shooter; I designed the intake and transition. Inspire Award 1st place and Winning Alliance at the Macquarie Park qualifier.",
     hero: "ftc/yellowbacks/robot-pit.jpg",
     videos: {

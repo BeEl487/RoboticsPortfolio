@@ -1,6 +1,6 @@
-Two Barker FTC teams. This season I am captain and lead designer of **11143 Barker Yellowbacks**: a small, light swerve robot that collects pollen at the front and launches it from a rear shooter that aims itself. Last season's **Bluebacks** results are at the end.
+Two Barker FTC teams. I was captain and lead designer of **11143 Barker Yellowbacks**: a small, light swerve robot that collected pollen at the front and launched it from a rear shooter that aimed itself. The **Bluebacks** results are at the end.
 
-# Barker Yellowbacks (11143): 2026-27 season
+# Barker Yellowbacks (11143)
 
 **My role**
 
@@ -8,13 +8,12 @@ Two Barker FTC teams. This season I am captain and lead designer of **11143 Bark
 * Lead designer: robot layout and CAD, with three others on CAD.
 * I designed the **intake and the transition**, which carries pollen from the intake up to the shooter.
 * Electrical and assembly. After our first event I helped redo all the wiring.
-* Outreach: I teach Darkinjung students and mentor their VEX team.
+* Outreach: I taught Darkinjung students and mentored their VEX team.
 
-**Results so far**
+**Results**
 
 * **Wollongong qualifier:** 2-3-1, 7th of 10. **Think Award.**
 * **Macquarie Park qualifier:** 4-2-0, 5th of 16. **Inspire Award, 1st place**, and **Winning Alliance**, 3-0 in the playoffs.
-* **Next:** Nationals on 5-6 December. Goal: qualify for Worlds.
 
 <ul class="glance"><li><b>1st</b><span>Inspire Award, Macquarie</span></li><li><b>3-0</b><span>playoffs, Winning Alliance</span></li><li><b>6.5 kg</b><span>robot weight</span></li><li><b>250 cm/s</b><span>measured top speed</span></li></ul>
 
@@ -56,7 +55,7 @@ We chose swerve over mecanum. Every wheel keeps full grip in any direction, so i
 
 * **V1 and V2, turrets:** aimed without turning, but too slow to tune and build. We cut the turret on 10 October.
 * **V3, fixed:** simple, but the flywheel only touched one side, so pollen left spinning. **1 in 4** went in.
-* **V4, counter rollers:** two 27 mm rollers spin against the 63.5 mm flywheel, geared from its shaft so the surface speeds always match. Now **3-4 in 4** go in, with no extra motor.
+* **V4, counter rollers:** two 27 mm rollers spin against the 63.5 mm flywheel, geared from its shaft so the surface speeds always match. That took it to **3-4 in 4**, with no extra motor.
 
 A servo sets the hood angle from 33.6 to 67 degrees. The flower mechanism, based on a VEX Push Back match loader, empties the flower in under a second.
 
@@ -81,21 +80,21 @@ On the robot: **3 of 3** scored standing still, **2 of 3** while moving.
 
 # Autonomous
 
-At Wollongong we had **no autonomous**. We tuned localisation, ran the route in the simulator, then started simple: one HIVE TIP and park, **25 points, every match**. Next is the full route: two match loads and two HIVE TIPs for **45 points**.
+At Wollongong we had **no autonomous**. We tuned localisation, ran the route in the simulator, then started simple: one HIVE TIP and park, **25 points, every match**. The full route adds two match loads and a second HIVE TIP for **45 points**.
 
 <figure class="fig" style="max-width:26rem"><img src="images/ftc/yellowbacks/auto-route.jpg" alt="The full autonomous route drawn on the field" loading="lazy" /><figcaption>The full 45-point route.</figcaption></figure>
 
 # Problems and fixes
 
-* **No autonomous at Wollongong:** localisation was not ready. Now tip and park works every match.
+* **No autonomous at Wollongong:** localisation was not ready. After that, tip and park worked every match.
 * **Backspin:** 1 in 4 shots. Counter rollers made it 3-4 in 4.
-* **Brownouts and loose wiring:** batteries are now numbered and charged in rotation. We redid all the wiring with more room, and hot-glued every connector.
+* **Brownouts and loose wiring:** batteries were numbered and charged in rotation. We redid all the wiring with more room, and hot-glued every connector.
 * **Friction:** new belt sizes and WD-40 in the transition, silicone grease in the swerve pods.
 * **Intake pulleys rounding out:** a set screw onto the D-profile shaft, before Nationals.
 
 # Outreach
 
-* **Darkinjung students:** six of us have run about **15 sessions for over 20 students** since February 2026. Their new teams won Skills, Teamwork Champion and Excellence awards.
+* **Darkinjung students:** six of us ran about **15 sessions for over 20 students** since February 2026. Their new teams won Skills, Teamwork Champion and Excellence awards.
 * **Mentoring:** three of us mentor the Darkinjung Maliyan VEX team, and refereed the Barker VEX competition on 14 November.
 * **Round Square:** our team ran robot demos for over **1,500 people from 32 countries**.
 
