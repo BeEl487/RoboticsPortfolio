@@ -1,6 +1,10 @@
-I was captain and lead designer of **11143 Barker Yellowbacks**, and I designed the robot's **intake and transition**. The **Bluebacks** results are at the end.
+I've done two FTC seasons at Barker. I started on the **Bluebacks** in 2025. In 2026-27 I was **captain and lead designer of 11143 Barker Yellowbacks**. My latest season is shown first.
 
-# Barker Yellowbacks (11143)
+<ul class="glance"><li><b>2025</b><span>First season: Barker Bluebacks, DECODE</span></li><li><b>2026-27</b><span>Latest season: 11143 Barker Yellowbacks, captain and lead designer</span></li></ul>
+
+# Latest season: Barker Yellowbacks (11143), 2026-27
+
+<ul class="glance"><li><b>1st</b><span>Inspire Award, Macquarie Park</span></li><li><b>3-0</b><span>Winning Alliance in the playoffs</span></li><li><b>Think</b><span>Award, Wollongong</span></li><li><b>0 jams</b><span>in 20 pickups on my intake and transition</span></li></ul>
 
 **My role**
 
@@ -48,9 +52,9 @@ A small, 6.5 kg swerve robot. Pollen goes in at the front, up the transition, an
 * Led a 12-person team across design, programming and strategy subteams, with weekly whole-team meetings to keep deadlines.
 * Helped teach Darkinjung students and mentored their VEX team. Their new teams won Skills, Teamwork Champion and Excellence awards.
 
-# Barker Bluebacks: DECODE 2025
+# Where I started: Barker Bluebacks, DECODE 2025
 
-At the **Sydney North Qualifier 2025**, in the DECODE game, our teams won two awards.
+This was my first FTC season. At the **Sydney North Qualifier 2025**, in the DECODE game, our teams won two awards.
 
 <ul class="glance"><li><b>1st</b><span>Innovate Award, Bluey (11144)</span></li><li><b>2nd</b><span>Inspire Award (18306)</span></li></ul>
 
