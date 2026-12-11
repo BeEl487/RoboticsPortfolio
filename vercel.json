@@ -1,6 +1,6 @@
 {
-  "buildCommand": null,
-  "installCommand": null,
-  "outputDirectory": "docs",
+  "buildCommand": "cd web && npm run build",
+  "installCommand": "cd web && npm ci",
+  "outputDirectory": "web/dist",
   "cleanUrls": false
 }
