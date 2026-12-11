@@ -2,5 +2,8 @@
   "buildCommand": "cd web && npm run build",
   "installCommand": "cd web && npm ci",
   "outputDirectory": "web/dist",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/projects/([a-z0-9-]+)\\.html", "destination": "/projects/$1/", "permanent": true }
+  ]
 }
