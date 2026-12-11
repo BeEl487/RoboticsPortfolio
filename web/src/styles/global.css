@@ -59,7 +59,7 @@ h1, h2, h3, h4 { font-family: var(--sans); color: var(--ink); font-stretch: 112%
   font-family: var(--sans);
 }
 .brand { font-weight: 700; font-stretch: 118%; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
-.site-header nav { display: flex; gap: 1.5rem; }
+.site-header nav { display: flex; align-items: center; gap: 1.5rem; }
 .site-header nav a { color: var(--ink-2); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
 .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--accent); }
 
@@ -314,3 +314,323 @@ main { display: block; }
   .step { grid-template-columns: 1fr; padding-top: 2.5rem; }
   .step-num { position: static; font-size: 2.2rem; margin-bottom: 0.5rem; }
 }
+
+/* Work folders: big area headings, equal-size project cards */
+.work-jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 3rem; }
+.work-jump a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.95rem; border: 1px solid var(--rule); border-radius: 999px; font: 600 0.95rem var(--sans); color: var(--ink); text-decoration: none; }
+.work-jump a span { font-weight: 500; color: var(--muted); }
+.work-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.folder { margin-bottom: 4.5rem; scroll-margin-top: 1.5rem; }
+.folder-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1.25rem; margin-bottom: 1.75rem; border-top: 2px solid var(--ink); }
+.folder-head h3 { margin: 0; font: 700 clamp(2.2rem, 5vw, 3.6rem)/1 var(--sans); font-stretch: 118%; letter-spacing: -0.02em; color: var(--ink); }
+.folder-head p { margin: 0; max-width: 28rem; color: var(--muted); }
+.folder-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.card-grid { display: flex; flex-direction: column; gap: 0.85rem; }
+.card-grid .card-media { aspect-ratio: 4 / 3; }
+.card-grid .card-media img { width: 100%; height: 100%; object-fit: cover; }
+.card-grid .card-title { font-size: 1.25rem; }
+.card-grid .card-deck { font-size: 0.93rem; }
+@media (max-width: 900px) { .folder-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .folder-cards { grid-template-columns: 1fr; } }
+
+/* Robot hand reel: a sideways strip of always-playing silent clips, scroll or swipe through them */
+.reel { width: 100vw; margin: 2rem 0 3.5rem calc(50% - 50vw); padding: 2.25rem 0 2rem; background: #0b0e13; color: #eef2f7; }
+.reel-head { max-width: var(--max); margin: 0 auto 1.25rem; padding: 0 1.25rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
+.reel-head h2 { margin: 0; font: 700 clamp(1.6rem, 3vw, 2.3rem)/1 var(--sans); font-stretch: 118%; color: #fff; }
+.reel-head p { margin: 0; color: #8f9aa8; font: 500 0.9rem var(--sans); }
+.reel-btns { display: flex; gap: 0.5rem; }
+.reel-btns button { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid #2a3442; background: #151b24; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.reel-btns button:hover { border-color: #93a9ff; }
+.reel-track { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 max(1.25rem, calc(50vw - var(--max) / 2 + 1.25rem)); padding: 0 max(1.25rem, calc(50vw - var(--max) / 2 + 1.25rem)) 1rem; scrollbar-width: thin; scrollbar-color: #2a3442 transparent; }
+.reel-slide { flex: 0 0 auto; width: min(19rem, 72vw); scroll-snap-align: start; }
+.reel-frame { aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #000; }
+.reel-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel-count { display: block; margin-top: 0.85rem; font: 600 0.78rem var(--sans); letter-spacing: 0.08em; color: #93a9ff; }
+.reel-slide h3 { margin: 0.3rem 0 0.35rem; font: 650 1.15rem/1.2 var(--sans); color: #fff; }
+.reel-slide p { margin: 0; font-size: 0.93rem; color: #b5bfcc; }
+
+/* YouTube tab in the top nav */
+.nav-yt { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; line-height: 1; font-size: 0.9rem !important; margin: -0.3rem 0; border-radius: 999px; background: #e62117; color: #fff !important; text-decoration: none; font-weight: 600; }
+.nav-yt:hover { background: #c4150c; }
+/* four-project collage (Python projects) */
+.card-collage, .case-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--paper); }
+.card-collage img, .case-collage img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+
+/* montage: a tight row of small thumbnails, to see a lot of work without scrolling */
+.prose .montage { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.5rem; margin: 1.25rem 0 1.75rem; max-width: 100%; }
+.prose .montage figure { margin: 0; }
+.prose .montage img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; transition: transform 0.2s; }
+.prose .montage img:hover { transform: scale(1.04); }
+.prose .montage figcaption { margin-top: 0.3rem; font: 500 0.75rem/1.25 var(--sans); color: var(--muted); }
+
+/* large looping screen recordings (robot hand) */
+.prose .fig-wide { margin: 1.5rem 0 2rem; }
+@media (min-width: 900px) { .prose .fig-wide { width: min(1120px, 92vw); margin-left: 50%; transform: translateX(-50%); } }
+.prose .fig-wide video { width: 100%; display: block; border-radius: 10px; background: #000; }
+.prose .fig-wide figcaption { margin-top: 0.5rem; font: 500 0.88rem var(--sans); color: var(--muted); }
+/* show only the camera + grasp-plan panels of the app recording (rows ~19%-58% of the window) */
+.crop-app { position: relative; aspect-ratio: 2304 / 571; overflow: hidden; border-radius: 10px; background: #fff; }
+.crop-app video { position: absolute; left: 0; top: -48.7%; width: 100%; border-radius: 0; }
+
+/* looping reveal video in place of the cover photo */
+.hero-video { position: relative; }
+.hero-video video { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.hero-sound { position: absolute; right: 1rem; bottom: 1rem; padding: 0.4rem 0.8rem; border: 0; border-radius: 999px; background: rgba(0, 0, 0, 0.6); color: #fff; font: 600 0.8rem var(--sans); cursor: pointer; }
+.hero-sound:hover { background: rgba(0, 0, 0, 0.8); }
+.case-hero-small { margin-left: auto; margin-right: auto; } /* small photos shown at their own size, not stretched blurry */
+
+/* VEX V5 + VEX IQ: smaller photos, each shown whole (no crop) and never taller than 70% of the screen */
+:is(.case-vex, .case-vex-iq) .photo-grid { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.5rem; align-items: start; }
+:is(.case-vex, .case-vex-iq) .photo-grid img { height: auto; aspect-ratio: auto; object-fit: contain; max-height: 70vh; }
+:is(.case-vex, .case-vex-iq) .video-grid figure { flex: 0 1 22rem; }
+:is(.case-vex, .case-vex-iq) .video-grid video { max-height: 70vh; }
+
+/* Background grid on every page: light, softly blurred, drifting slowly. Sits behind everything. */
+html::before {
+  content: ""; position: fixed; inset: -96px; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.42;
+  filter: blur(0.5px);
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 90%);
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 90%);
+  animation: grid-drift 60s linear infinite;
+}
+@keyframes grid-drift { to { transform: translate(48px, 48px); } }
+@media (prefers-reduced-motion: reduce) { html::before { animation: none; } }
+
+/* VEX V5 + VEX IQ photos: stacked masonry, so tall and wide photos mix instead of a row of same-shape tiles */
+:is(.case-vex, .case-vex-iq) .photo-grid { display: block; columns: 3 12rem; column-gap: 0.6rem; }
+:is(.case-vex, .case-vex-iq) .photo-grid img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: cover; margin: 0 0 0.6rem; break-inside: avoid; }
+
+/* Wide screens: use more of the width */
+@media (min-width: 1500px) { :root { --max: 1440px; --text: 46rem; } }
+
+/* Photos in a write-up sit side by side in rows (each shown whole, same height), instead of one huge photo per row */
+.case .prose > figure:not(.fig):not(.fig-wide) { display: inline-block; vertical-align: top; margin: 0.75rem 0.75rem 0.75rem 0; max-width: 100%; }
+.case .prose > figure:not(.fig):not(.fig-wide) img { height: 17rem; width: auto; max-width: 100%; object-fit: contain; margin: 0; }
+.case .prose > figure:not(.fig):not(.fig-wide) figcaption { max-width: 22rem; font: 500 0.8rem/1.3 var(--sans); color: var(--muted); margin-top: 0.35rem; }
+.case .prose > figure:not(.fig):not(.fig-wide) video { height: 17rem; width: auto; max-width: 100%; margin: 0; }
+@media (max-width: 760px) { .case .prose > figure:not(.fig):not(.fig-wide) img { height: auto; width: 100%; } }
+
+/* fig-grid (photo groups in write-ups): one row, every photo the same height and shown whole */
+.prose .fig-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 2rem; align-items: flex-start; }
+.prose .fig-grid figure { margin: 0; flex: 0 1 auto; }
+.prose .fig-grid img, .prose .fig-grid video { height: 17rem; width: auto; max-width: 100%; object-fit: contain; margin: 0; border-radius: 4px; }
+.prose .fig-grid.tall img { height: 22rem; }
+.prose .fig-grid figcaption { max-width: 20rem; margin-top: 0.35rem; font: 500 0.8rem/1.3 var(--sans); color: var(--muted); }
+@media (max-width: 760px) { .prose .fig-grid img, .prose .fig-grid video { height: auto; width: 100%; } .prose .fig-grid figure { flex: 1 1 100%; } }
+
+/* One photo size on every project page: montage rows (actuator, robot hand) match fig-grid rows */
+.prose .montage { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 2rem; align-items: flex-start; }
+.prose .montage figure { margin: 0; flex: 0 1 auto; }
+.prose .montage img { height: 17rem; width: auto; max-width: 100%; aspect-ratio: auto; object-fit: contain; margin: 0; border-radius: 4px; }
+.prose .montage img:hover { transform: none; }
+.prose .montage figcaption { max-width: 20rem; margin-top: 0.35rem; font: 500 0.8rem/1.3 var(--sans); color: var(--muted); }
+@media (max-width: 760px) { .prose .montage img { height: auto; width: 100%; } .prose .montage figure { flex: 1 1 100%; } }
+/* single photos in a write-up: same scale as the rows, a bit taller since they stand alone */
+.prose .fig img:not(.img-feature) { max-height: 24rem; width: auto; max-width: 100%; object-fit: contain; }
+@media (min-width: 1300px) { .folder-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } } /* 4 across on big screens: no lone card on its own row */
+.hero-video video { max-height: 72vh; } /* keep the reveal video inside one screen */
+
+
+/* ===== Media hierarchy =====
+   Main shot (a photo/video on its own): full width, big.
+   Build details (a group of 2+): a small strip that scrolls sideways. Click any photo to view it large. */
+.prose .fig-grid:has(> figure:only-child), .prose .montage:has(> figure:only-child) { display: block; }
+.prose .fig-grid:has(> figure:only-child) figure, .prose .fig { width: 100%; margin: 2rem 0 2.5rem; }
+.prose .fig-grid:has(> figure:only-child) :is(img, video), .prose .fig img:not(.img-feature) {
+  width: 100%; height: auto; max-height: 78vh; object-fit: cover; border-radius: 10px; }
+.prose .fig-grid:has(> figure:only-child) figcaption, .prose .fig figcaption { max-width: none; font: 500 0.88rem var(--sans); color: var(--muted); margin-top: 0.6rem; }
+
+.prose .fig-grid:has(> figure + figure), .prose .montage:has(> figure + figure) {
+  display: flex; flex-wrap: nowrap; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x proximity;
+  padding-bottom: 0.6rem; margin: 1.25rem 0 2rem; scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent); }
+.prose :is(.fig-grid, .montage):has(> figure + figure) figure { flex: 0 0 auto; scroll-snap-align: start; margin: 0; }
+.prose :is(.fig-grid, .montage):has(> figure + figure) :is(img, video) { height: 12.5rem; width: auto; max-width: none; object-fit: cover; border-radius: 8px; margin: 0; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+.prose :is(.fig-grid, .montage):has(> figure + figure) img:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(16, 24, 40, .14); }
+.prose :is(.fig-grid, .montage):has(> figure + figure) figcaption { max-width: 16rem; font: 500 0.78rem/1.3 var(--sans); color: var(--muted); margin-top: 0.35rem; }
+@media (max-width: 760px) { .prose :is(.fig-grid, .montage):has(> figure + figure) :is(img, video) { height: 10rem; } }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-columns: 4rem 1fr 4rem; align-items: center; background: rgba(8, 11, 16, .92);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.lb.open { opacity: 1; visibility: visible; }
+.lb figure { margin: 0; display: flex; flex-direction: column; align-items: center; transform: scale(.97); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.lb.open figure { transform: none; }
+.lb img { max-width: 100%; max-height: 82vh; border-radius: 6px; object-fit: contain; }
+.lb figcaption { margin-top: .75rem; color: #c9d2de; font: 500 .9rem var(--sans); text-align: center; }
+.lb button { background: none; border: 0; color: #fff; font-size: 2.6rem; cursor: pointer; opacity: .7; transition: opacity .2s; }
+.lb button:hover { opacity: 1; }
+.lb-x { position: absolute; top: 1rem; right: 1.25rem; font-size: 2.2rem !important; }
+.lb-n { position: absolute; top: 1.5rem; left: 1.5rem; color: #8f9aa8; font: 600 .85rem var(--sans); }
+
+/* scroll reveal */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+.prose :is(.fig-grid, .montage):has(> figure + figure) video { aspect-ratio: 9 / 16; background: #000; }
+.prose :is(.fig-grid, .montage):has(> figure + figure) figure { width: min-content; } /* caption wraps to the photo's width: no gaps */
+.prose .fig-grid:has(> figure:only-child) :is(img, video), .prose .fig img:not(.img-feature) { max-width: 100%; }
+.prose .fig img:not(.img-feature), .prose .fig-grid:has(> figure:only-child) img { max-height: 64vh; } /* single photos a little shorter than main videos */
+
+/* ===== Photo stacks (3+ photos): a pile of cards you click through ===== */
+.stack { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 2.5rem; align-items: center; margin: 2rem 0 3rem; }
+.stack-n { font: 600 0.8rem var(--sans); letter-spacing: .08em; color: var(--accent); }
+.stack-cap { margin: .5rem 0 1rem; font: 500 0.95rem/1.4 var(--sans); color: var(--ink); min-height: 2.8em; }
+.stack-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+.stack-btns button { height: 2.4rem; min-width: 2.4rem; padding: 0 .8rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: 600 .85rem var(--sans); cursor: pointer; transition: border-color .2s, color .2s; }
+.stack-btns button:hover { border-color: var(--accent); color: var(--accent); }
+.stack-pile { position: relative; height: min(30rem, 62vh); cursor: pointer; }
+.stack-pile figure { position: absolute; inset: 0; margin: 0 !important; display: flex; align-items: center; justify-content: center; width: auto !important;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .4s; }
+.stack-pile img { height: 100% !important; width: auto !important; max-width: 100% !important; object-fit: contain; border-radius: 10px; margin: 0 !important;
+  background: var(--surface); box-shadow: 0 18px 40px rgba(16, 24, 40, .18); border: 6px solid var(--surface); }
+.stack-pile figcaption { display: none; }
+.stack-pile figure.out { transform: translateX(60%) rotate(12deg) !important; opacity: 0 !important; }
+@media (max-width: 760px) { .stack { grid-template-columns: 1fr; gap: 1rem; } .stack-side { order: 2; } .stack-pile { height: 22rem; } }
+
+/* vertical / phone videos in a group: much bigger */
+.prose :is(.fig-grid, .montage):has(> figure + figure) video { height: min(30rem, 62vh) !important; }
+.prose .fig-grid:has(> figure:only-child) video { max-height: 82vh; object-fit: contain; background: #000; }
+
+/* ===== Size by position (like headings): lead = first media in a section, minor = the rest ===== */
+/* single photo/video */
+.prose .minor:is(.fig, .fig-grid:has(> figure:only-child)) img, .prose figure.minor > img { width: auto !important; max-width: 100%; max-height: 18rem !important; object-fit: contain; }
+.prose .minor:is(.fig, .fig-grid:has(> figure:only-child)) video { width: auto !important; max-height: 24rem !important; }
+.prose .lead:is(.fig, .fig-grid:has(> figure:only-child)) img { width: auto !important; max-width: 100%; max-height: 52vh !important; object-fit: contain; }
+.prose .lead:is(.fig, .fig-grid:has(> figure:only-child)) video { width: 100% !important; max-height: 80vh !important; }
+/* rows */
+.prose .lead:is(.fig-grid, .montage):has(> figure + figure) :is(img, video) { height: min(28rem, 58vh) !important; }
+.prose .minor:is(.fig-grid, .montage):has(> figure + figure) img { height: 13rem !important; }
+.prose .minor:is(.fig-grid, .montage):has(> figure + figure) video { height: min(22rem, 48vh) !important; }
+/* stacks */
+.stack.minor .stack-pile { height: min(20rem, 45vh); }
+
+/* pinned rows: the row sticks in the middle of the screen and slides sideways as you scroll down */
+.pin { position: relative; margin: 1.25rem 0 2rem; }
+.pin > .pinned { position: sticky; overflow: hidden !important; margin: 0 !important; scroll-snap-type: none !important; }
+.reel .pin { margin: 0; }
+
+/* "click to flip" note: hand-drawn arrow (left) pointing down at the top photo's corner, handwritten text to its right */
+.stack-hint { position: absolute; z-index: 50; display: flex; align-items: flex-start; gap: .25rem; color: var(--accent); pointer-events: none; transition: opacity .5s; }
+.stack-hint svg { flex: none; }
+.stack-hint span { font: 600 1.7rem/1 "Caveat", cursive; white-space: nowrap; margin-top: -.15rem; transform: rotate(-4deg); }
+.stack.used .stack-hint { opacity: 0; }
+.stack-pile:hover figure.top { transform: rotate(-1deg) translateY(-4px) !important; }
+
+/* stack + a photo beside it: info | pile | photo, no empty space */
+.stack.has-aside { grid-template-columns: minmax(0, 12rem) minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; }
+.stack .stack-aside { margin: 0 !important; align-self: center; }
+.stack .stack-aside figure { margin: 0 !important; width: auto !important; }
+.stack .stack-aside :is(img, video) { width: 100% !important; height: min(30rem, 62vh) !important; max-height: none !important; object-fit: cover !important; border-radius: 10px; }
+.stack .stack-aside figcaption { font: 500 .8rem/1.3 var(--sans); color: var(--muted); margin-top: .4rem; }
+@media (max-width: 1100px) { .stack.has-aside { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); } .stack .stack-aside { grid-column: 1 / -1; } }
+
+/* later single photos (minor) sit to the right of the text that follows, instead of leaving a gap */
+@media (min-width: 1100px) {
+  .step .prose > .minor:is(.fig, .fig-grid:has(> figure:only-child)) { float: right; clear: right; width: auto; max-width: 38%; margin: .25rem 0 1.25rem 2rem !important; }
+  .step .prose > .minor:is(.fig, .fig-grid:has(> figure:only-child)) figure { margin: 0 !important; width: auto; }
+  .step .prose > .minor:is(.fig, .fig-grid:has(> figure:only-child)) :is(img, video) { max-height: 22rem !important; }
+  .step .prose::after { content: ""; display: block; clear: both; }
+}
+
+/* single photo next to its text block (wide screens): floats right of the paragraphs/list */
+@media (min-width: 1100px) {
+  .step .prose > .beside { float: right; clear: right; width: auto; max-width: 42%; margin: .3rem 0 1.25rem 2.5rem !important; }
+  .step .prose > .beside figure { margin: 0 !important; width: auto !important; }
+  .step .prose > .beside img { width: auto !important; max-width: 100% !important; max-height: 26rem !important; object-fit: contain; border-radius: 10px; }
+}
+
+/* videos listed under a section (e.g. FRC shooting at Southern Cross): medium size, not full width */
+.step-body .video-grid figure { flex: 0 1 auto; }
+.step-body .video-grid video { height: min(24rem, 52vh); width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; }
+.step-body .video-grid figcaption { font: 500 .8rem/1.3 var(--sans); color: var(--muted); margin-top: .4rem; }
+/* no fade on photo/video rows: it was hiding the last item */
+.prose :is(.fig-grid, .montage):has(> figure + figure) { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* ===== Robot hand reel, light version: sits in the page, no full-screen black ===== */
+.reel { width: auto; margin: 2.5rem 0 3.5rem; padding: 0; background: none; color: var(--ink); }
+.reel-head { max-width: none; padding: 0; }
+.reel-head h2 { color: var(--ink); }
+.reel-head p { color: var(--muted); }
+.reel-btns button { border-color: var(--rule); background: var(--surface); color: var(--ink); }
+.reel-track { padding: 0 0 .75rem; scroll-padding: 0; gap: 1rem; scrollbar-color: var(--rule) transparent; }
+.reel-slide { width: auto; }
+.reel-frame { height: min(30rem, 60vh); width: auto; aspect-ratio: 9 / 16; border-radius: 12px; }
+.reel-slide.wide .reel-frame { aspect-ratio: 16 / 10; }
+.reel-slide h3 { color: var(--ink); }
+.reel-slide p { color: var(--muted); max-width: 19rem; }
+.reel-count { color: var(--accent); }
+.reel-slide figcaption { max-width: 100%; }
+/* app recording inside the reel: show the camera + grasp-plan panels */
+.reel-frame.crop-app { aspect-ratio: 2304 / 571; height: min(15rem, 30vh); align-self: center; background: #fff; }
+.reel-slide.wide .reel-frame.crop-app { aspect-ratio: 2304 / 571; }
+.reel-frame.crop-app video { position: absolute; left: 0; top: -48.7%; width: 100%; height: auto; object-fit: initial; }
+.reel-frame { position: relative; }
+.reel-slide:has(.crop-app) { display: flex; flex-direction: column; justify-content: center; }
+.reel:has(.pin) .reel-btns { display: none; } /* pinned: scrolling moves it, no buttons needed */
+
+/* reel: no big gaps between clips (caption wraps to the clip width) */
+.reel-slide { width: min-content; }
+.reel-slide figcaption p { max-width: none; }
+html::before { background-position: 0 var(--grid-y, 0px), var(--grid-y, 0px) 0; background-position: 0 var(--grid-y, 0px); } /* parallax: set by media.ts */
+.stack-pile figure.out { transform: translateY(-8%) scale(.86) rotate(-3deg) !important; opacity: 0 !important; } /* flip animation stays inside the pile: never slides over the photo beside it */
+
+/* ===== Polish pass (from research) ===== */
+/* motion tokens */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-spring: linear(0, 1.08 55%, .98 75%, 1); }
+
+/* the hand-drawn arrow draws itself as it scrolls into view */
+@supports (animation-range: 0% 100%) { @media (prefers-reduced-motion: no-preference) {
+  .stack-hint path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }
+  .stack-hint path.head { animation-range: cover 38% cover 46%; }
+  .stack-hint span { animation: ink-in linear both; animation-timeline: view(); animation-range: cover 40% cover 50%; }
+} }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes ink-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+/* stacks feel physical: lean with scroll speed, flip with a small overshoot */
+.stack-pile { transform: translateY(calc(var(--vel, 0) * -8px)) rotate(calc(var(--vel, 0) * .5deg)); transition: transform .4s var(--ease-out); }
+.stack-pile figure { transition: transform .55s var(--ease-spring), opacity .35s var(--ease-out); transform-origin: 30% 90%; }
+
+/* engineering-drawing figure numbers on captions */
+[data-fig]::before { content: attr(data-fig); margin-right: .55rem; font: 700 .68rem var(--sans); letter-spacing: .1em; color: var(--accent); vertical-align: .08em; }
+.stack-cap[data-fig]::before { display: block; margin-bottom: .2rem; }
+
+/* corner crop marks on main shots */
+.prose .lead:is(.fig, .fig-grid:has(> figure:only-child)) figure, .prose figure.lead { position: relative; }
+.prose .lead:is(.fig, .fig-grid:has(> figure:only-child)) :is(figure, &)::before,
+.prose .lead:is(.fig, .fig-grid:has(> figure:only-child)) :is(figure, &)::after { content: ""; position: absolute; width: 14px; height: 14px; border: 1.5px solid var(--muted); opacity: .6; pointer-events: none; }
+.prose .lead:is(.fig, .fig-grid:has(> figure:only-child)) :is(figure, &)::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
+.prose .lead:is(.fig, .fig-grid:has(> figure:only-child)) :is(figure, &)::after { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
+
+/* reading ruler: tick marks down the left edge that fill as you read the page */
+.read-ruler { position: fixed; left: 14px; top: 18vh; bottom: 18vh; width: 10px; z-index: 30; pointer-events: none; opacity: .75;
+  background: repeating-linear-gradient(to bottom, var(--rule) 0 1px, transparent 1px 12px), repeating-linear-gradient(to bottom, var(--muted) 0 1px, transparent 1px 60px); background-size: 6px 100%, 10px 100%; background-repeat: no-repeat; }
+.read-ruler span { position: absolute; left: 0; top: 0; width: 2px; height: 100%; background: var(--accent); transform-origin: top; transform: scaleY(0); }
+@supports (animation-timeline: scroll()) { .read-ruler span { animation: ruler linear both; animation-timeline: scroll(root); } }
+@keyframes ruler { to { transform: scaleY(1); } }
+@media (max-width: 1100px) { .read-ruler { display: none; } }
+
+/* typography details */
+h1, h2, h3, .card-title, .reel-slide h3 { text-wrap: balance; }
+.prose p, .prose li, .case-deck, .intro p { text-wrap: pretty; }
+body { font-optical-sizing: auto; }
+
+/* glance row: key numbers as a spec strip (big figure + label), drawing-sheet style */
+.prose ul.glance { list-style: none; padding: 0; margin: 1.75rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); max-width: none; }
+.prose ul.glance li { margin: 0; padding: .9rem 1rem .8rem 0; display: flex; flex-direction: column; gap: .25rem; }
+.prose ul.glance li + li { padding-left: 1rem; border-left: 1px solid var(--rule); }
+.prose ul.glance li::marker { content: none; }
+.prose ul.glance b { font: 700 clamp(1.5rem, 2.6vw, 2.1rem)/1 var(--sans); font-stretch: 112%; color: var(--ink); font-variant-numeric: tabular-nums; }
+.prose ul.glance span { font: 500 .8rem/1.3 var(--sans); color: var(--muted); }
+.prose .lead:is(.fig, .fig-grid:has(> figure:only-child)) video { object-fit: cover !important; background: none; height: auto; aspect-ratio: 16 / 9; } /* main video fills its frame: no black bars */
+.prose :is(.fig-grid, .montage):has(> figure + figure) video.portrait { height: min(34rem, 72vh) !important; } /* vertical videos stand tall */
+
+/* sideways rows: slide as they pass the middle of the screen; the page slows down instead of freezing */
+.slide-row { overflow: hidden !important; scroll-snap-type: none !important; }
+.reel:has(.slide-row) .reel-btns { display: none; }

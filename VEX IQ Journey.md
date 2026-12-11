@@ -2,7 +2,7 @@ My first competitive robotics, with **4613B Barker Redbacks** in the Full Volume
 
 <ul class="glance"><li><b>1st</b><span>Barker League tournament</span></li><li><b>27 / 420</b><span>at the 2024 World Championship</span></li><li><b>Top 6.4%</b><span>at Worlds</span></li><li><b>164</b><span>teamwork score, #61 worldwide</span></li></ul>
 
-<div class="fig-grid "><figure><video controls preload="none" poster="images/vex-iq/skills-run-2-poster.jpg"><source src="images/vex-iq/skills-run-2.mp4" type="video/mp4" /></video><figcaption>Our robot skills run at Worlds</figcaption></figure></div>
+<div class="fig-grid "><figure><video controls preload="none" poster="images/vex-iq/skills-run-2-poster.jpg"><source src="images/vex-iq/skills-run-2.mp4" type="video/mp4" /></video><figcaption>A test skills run while preparing for Worlds</figcaption></figure></div>
 
 # Power transfer
 

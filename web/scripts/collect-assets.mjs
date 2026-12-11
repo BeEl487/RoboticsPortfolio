@@ -16,6 +16,9 @@ for (const p of pages) {
   add(p.hero);
   for (const list of Object.values(p.images || {})) list.forEach(add);
   for (const list of Object.values(p.videos || {})) list.forEach((v) => (add(v.src), add(v.poster)));
+  for (const v of p.reel || []) add(v.src), add(v.poster);
+  (p.collage || []).forEach(add);
+  if (p.heroVideo) add(p.heroVideo.src), add(p.heroVideo.poster);
   const md = fs.readFileSync(path.join(ROOT, p.file), "utf8");
   for (const m of md.matchAll(/(?:src|poster|href)=["']images\/([^"']+)["']/g)) add(m[1]);
   for (const m of md.matchAll(/\]\(images\/([^)\s]+)\)/g)) add(m[1]);

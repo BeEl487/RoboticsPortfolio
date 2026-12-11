@@ -21,7 +21,7 @@ export async function photoUrl(rel, width = 1600) {
   if (!RASTER.test(rel)) return `/images/${rel}`;
   const meta = await photo(rel);
   if (!meta) return `/images/${rel}`;
-  const out = await getImage({ src: meta, width: Math.min(width, meta.width), format: "webp" });
+  const out = await getImage({ src: meta, width: Math.min(width, meta.width), format: "webp", quality: 90 });
   return out.src;
 }
 

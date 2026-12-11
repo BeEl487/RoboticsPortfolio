@@ -2,11 +2,9 @@
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Card from "../components/Card.astro";
-import { NAME, GITHUB, YOUTUBE, RANK, PAIRED, OTHER, bySlug } from "../data/pages.mjs";
+import { NAME, EMAIL, GITHUB, YOUTUBE, GROUPS, bySlug } from "../data/pages.mjs";
 import { photo } from "../lib/content.mjs";
 
-// card size by rank position, after Jack Wilson's work grid: a wide feature, a two-up row, three across, a feature
-const SIZES = ["feature", "wide", "third", "third", "third", "feature"];
 const own = await photo("portrait.jpg");
 const portrait = own ?? (await photo("frc/hero.jpg"));
 ---
@@ -31,41 +29,37 @@ const portrait = own ?? (await photo("frc/hero.jpg"));
   <section id="work" class="work" aria-labelledby="work-h">
     <header class="work-head">
       <h2 id="work-h">Work</h2>
-      <p>Most important first. Each page walks through the design: the problem, the options, what failed, and what changed.</p>
+      <p>Robots I've built, mostly with school teams, plus a few of my own.</p>
     </header>
-    <div class="cards">
-      {RANK.map((slug, i) =>
-        PAIRED[slug] ? (
-          <div class="pair-block">
-            <Card page={bySlug[slug]} rank={i + 1} size="wide" />
-            <div class="pair-side" role="group" aria-label={`Goes with ${bySlug[slug].title}`}>
-              <p class="pair-label">Goes with {bySlug[slug].title}</p>
-              {PAIRED[slug].map((s) => <Card page={bySlug[s]} size="mini" />)}
-            </div>
-          </div>
-        ) : (
-          <Card page={bySlug[slug]} rank={i + 1} size={SIZES[i] ?? "third"} />
-        ),
-      )}
-    </div>
-
-    <section class="other" aria-labelledby="other-h">
-      <h3 id="other-h">Other projects</h3>
-      <div class="other-cards">{OTHER.map((s) => <Card page={bySlug[s]} size="small" />)}</div>
-    </section>
+    <nav class="work-jump" aria-label="Work areas">
+      {GROUPS.map((g) => <a href={`#${g.id}`}>{g.title}<span>{g.slugs.length}</span></a>)}
+    </nav>
+    {GROUPS.map((g) => (
+      <section id={g.id} class="folder" aria-labelledby={`${g.id}-h`}>
+        <header class="folder-head">
+          <h3 id={`${g.id}-h`}>{g.title}</h3>
+          <p>{g.blurb}</p>
+        </header>
+        <div class="folder-cards">{g.slugs.map((s) => <Card page={bySlug[s]} size="grid" />)}</div>
+      </section>
+    ))}
   </section>
 
   <section id="profile" class="profile">
     <h2>Profile</h2>
     <div class="profile-body">
       <p>
-        I started in VEX IQ with team 4613B, finishing in the top 6.4% at the 2024 VEX Robotics World Championship, then moved
-        to VEX V5 and FRC with Barker's teams, competing at regionals, Worlds and Einstein.
+        I've been into robotics since I was about four. Once I start a project, I keep going until it's finished. If something
+        breaks or doesn't work, I figure out why and build it again.
       </p>
       <p>
-        Outside competition I build my own robots: a vision-guided robot hand, a walking quadruped, a motion-capture glove and
-        a computer made from logic chips. I document builds on my YouTube channel, which has been featured on Hackaday and
-        Hackster.io.
+        I started in VEX IQ with team 4613B and finished in the top 6.4% at the 2024 VEX Robotics World Championship. Since
+        then I've competed in VEX V5 and FRC with Barker's teams, at regionals, Worlds and Einstein.
+      </p>
+      <p>
+        I don't stop when competition season does. In my own time I've built a vision-guided robot hand, a walking quadruped,
+        a motion-capture glove and a computer made from logic chips. I post my builds on YouTube, and they've been featured on
+        Hackaday and Hackster.io.
       </p>
     </div>
   </section>
@@ -73,6 +67,6 @@ const portrait = own ?? (await photo("frc/hero.jpg"));
   <section id="contact" class="contact">
     <h2>Contact</h2>
     <p>The code and design logs for most of these projects are public.</p>
-    <p class="contact-links"><a href={GITHUB}>GitHub</a><a href={YOUTUBE}>YouTube</a></p>
+    <p class="contact-links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={GITHUB}>GitHub</a><a href={YOUTUBE}>YouTube</a></p>
   </section>
 </Layout>

@@ -22,7 +22,7 @@ const { title, description, current } = Astro.props;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400&family=Caveat:wght@500..700&display=swap"
     />
     <ClientRouter />
   </head>
@@ -34,6 +34,7 @@ const { title, description, current } = Astro.props;
         <a href="/#work" aria-current={current === "work" ? "page" : undefined}>Work</a>
         <a href="/#profile">Profile</a>
         <a href="/#contact">Contact</a>
+        <a class="nav-yt" href={YOUTUBE} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>YouTube</a>
       </nav>
     </header>
     <main id="main">
@@ -44,5 +45,7 @@ const { title, description, current } = Astro.props;
       <a href={GITHUB}>GitHub</a>
       <a href={YOUTUBE}>YouTube</a>
     </footer>
+    <div class="read-ruler" aria-hidden="true"><span></span></div>
+    <script>import "../scripts/media.ts";</script>
   </body>
 </html>

@@ -5,28 +5,35 @@ import { Image } from "astro:assets";
 import { photo } from "../lib/content.mjs";
 
 interface Props {
-  page: { slug: string; title: string; category: string; date?: string; deck: string; tags?: string[]; hero: string };
+  page: { collage?: string[]; slug: string; title: string; category: string; date?: string; deck: string; tags?: string[]; hero: string };
   rank?: number;
-  size: "feature" | "wide" | "third" | "mini" | "small";
+  size: "feature" | "wide" | "third" | "mini" | "small" | "grid";
 }
 const { page, rank, size } = Astro.props;
 const meta = await photo(page.hero);
+const tiles = page.collage ? (await Promise.all(page.collage.map((c) => photo(c)))).filter(Boolean) : [];
 const sizes = {
   feature: "(max-width: 760px) 100vw, 740px",
   wide: "(max-width: 760px) 100vw, 640px",
   third: "(max-width: 760px) 100vw, 360px",
   mini: "(max-width: 760px) 100vw, 220px",
   small: "(max-width: 760px) 100vw, 240px",
+  grid: "(max-width: 560px) 100vw, (max-width: 900px) 50vw, 340px",
 }[size];
 ---
 <a class:list={["card", `card-${size}`]} href={`/projects/${page.slug}/`}>
   <span class="card-media">
-    {meta && (
+    {tiles.length === 4 ? (
+      <span class="card-collage" transition:name={`cover-${page.slug}`}>
+        {tiles.map((t) => <Image src={t} alt="" widths={[300, 600].filter((w) => w <= t.width)} sizes="(max-width: 760px) 50vw, 220px" quality={90} />)}
+      </span>
+    ) : meta && (
       <Image
         src={meta}
         alt=""
-        widths={[400, 720, 1100, 1500].filter((w) => w <= meta.width)}
+        widths={[480, 800, 1200, 1600, 2000].filter((w) => w <= meta.width)}
         sizes={sizes}
+        quality={90}
         transition:name={`cover-${page.slug}`}
       />
     )}
@@ -39,7 +46,7 @@ const sizes = {
     </span>
     <span class="card-title">{page.title}</span>
     <span class="card-deck">{page.deck}</span>
-    {page.tags && size !== "mini" && size !== "small" && (
+    {page.tags && size !== "mini" && size !== "small" && size !== "grid" && (
       <span class="card-tags">{page.tags.map((t) => <span>{t}</span>)}</span>
     )}
     {size !== "mini" && size !== "small" && <span class="card-link">View case study</span>}

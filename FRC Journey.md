@@ -14,7 +14,7 @@ Moving from VEX to FRC meant going from one robot to a whole engineering organis
 
 My work: the scoring mechanism CAD and the **Level 3 climber**, the hardest endgame climb.
 
-<div class="fig-grid "><figure><img src="images/frc/mechanism-cad-2.png" alt="Scoring mechanism in CAD" loading="lazy" /><figcaption>Scoring mechanism in CAD</figcaption></figure><figure><img src="images/frc/climber-cad-1.png" alt="Level 3 climber in CAD" loading="lazy" /><figcaption>Level 3 climber in CAD</figcaption></figure><figure><img src="images/frc/climber-cad-2.jpg" alt="Climber prototype" loading="lazy" /><figcaption>Climber prototype</figcaption></figure></div>
+<div class="fig-grid "><figure><img src="images/frc/mechanism-cad-2.png" alt="The full robot in CAD" loading="lazy" /><figcaption>The full robot in CAD</figcaption></figure><figure><img src="images/frc/climber-cad-1.png" alt="Level 3 climber in CAD" loading="lazy" /><figcaption>Level 3 climber in CAD</figcaption></figure><figure><img src="images/frc/climber-cad-2.jpg" alt="Climber prototype" loading="lazy" /><figcaption>Climber prototype</figcaption></figure></div>
 
 <div class="fig-grid "><figure><img src="images/frc/greybacks-action.jpg" alt="8613 in action at the regional" loading="lazy" /><figcaption>8613 in action at the regional</figcaption></figure><figure><img src="images/frc/greybacks-scoring.jpg" alt="Scoring" loading="lazy" /><figcaption>Scoring</figcaption></figure><figure><img src="images/frc/regionals-winners.png" alt="8613 and 4613 with the winner banner" loading="lazy" /><figcaption>8613 and 4613 with the winner banner</figcaption></figure></div>
 

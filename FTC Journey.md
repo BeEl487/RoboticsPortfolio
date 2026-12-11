@@ -17,6 +17,15 @@ I've done two FTC seasons at Barker. I started on the **Bluebacks** in 2025. In 
 
 * **Wollongong qualifier:** 7th of 10. **Think Award.**
 * **Macquarie Park qualifier:** 5th of 16. **Inspire Award, 1st place**, and **Winning Alliance**, 3-0 in the playoffs.
+* **Australia National Championship (Macquarie University, 5–6 Dec 2026): National Champions.** 10th after qualifying (4-2-0), picked 1st by 18359 Pymble Kids, and won the final 168–136. Also **Control Award, 2nd place**.
+
+**Season stats** (FTC Scout, BioBuzz 2026)
+
+<ul class="glance"><li><b>65.3</b><span>OPR (excluding penalties), 352nd in the world</span></li><li><b>23.5</b><span>Auto OPR, 291st in the world</span></li><li><b>46.5</b><span>Teleop OPR, 367th in the world</span></li><li><b>10-7-1</b><span>Qualification record across 3 events</span></li></ul>
+
+<div class="fig-grid "><figure><img src="images/ftc/yellowbacks/nationals-robot.jpg" alt="The 11143 robot with the National Championship Winner banner and both award plaques" loading="lazy" /><figcaption>National Champions, with the Winning Alliance and Control Award plaques</figcaption></figure><figure><img src="images/ftc/yellowbacks/nationals-final.jpg" alt="Scoreboard for Playoff Match 14: Alliance 3 (18359 and 11143) wins 168 to 136" loading="lazy" /><figcaption>The final: our alliance won 168–136</figcaption></figure></div>
+
+<figure class="fig"><img src="images/ftc/yellowbacks/nationals-awards.jpg" alt="Both alliance robots with the winner banners and award certificates" loading="lazy" /><figcaption>Both alliance robots with the winner banners and certificates</figcaption></figure>
 
 <p><a class="button" href="images/ftc/yellowbacks/11143-Engineering-Portfolio.pdf" download>Download our engineering portfolio (PDF, 16 pages)</a></p>
 

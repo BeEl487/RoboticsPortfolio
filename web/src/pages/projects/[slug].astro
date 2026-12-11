@@ -4,7 +4,7 @@
 import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import { NAME, ORDERED, PAIRED, bySlug, pairedTo } from "../../data/pages.mjs";
-import { loadPage, photo } from "../../lib/content.mjs";
+import { loadPage, photo, photoUrl } from "../../lib/content.mjs";
 
 export function getStaticPaths() {
   return ORDERED.map((p, i) => ({ params: { slug: p.slug }, props: { page: p, next: ORDERED[(i + 1) % ORDERED.length] } }));
@@ -12,13 +12,16 @@ export function getStaticPaths() {
 
 const { page, next } = Astro.props;
 const { introHtml, steps } = await loadPage(page);
-const hero = await photo(page.hero);
+const hero = page.collage ? null : await photo(page.hero);
+const tiles = page.collage ? (await Promise.all(page.collage.map((c) => photo(c)))).filter(Boolean) : [];
 const lead = PAIRED[page.slug] ? page.slug : pairedTo(page.slug);
 const related = lead ? [lead, ...PAIRED[lead]].filter((s) => s !== page.slug).map((s) => bySlug[s]) : [];
+const reel = await Promise.all((page.reel || []).map(async (v) => ({ ...v, src: `/images/${v.src}`, poster: await photoUrl(v.poster, 900) })));
+const heroVideo = page.heroVideo ? { ...page.heroVideo, src: `/images/${page.heroVideo.src}`, poster: await photoUrl(page.heroVideo.poster, 1600) } : null;
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 <Layout title={`${page.title} - ${NAME}`} description={page.deck}>
-  <article class="case">
+  <article class:list={["case", `case-${page.slug}`]}>
     <header class="case-head">
       <a class="back" href="/#work">Back to all work</a>
       <p class="case-tag">{page.category}{page.date && ` · ${page.date}`}</p>
@@ -32,10 +35,41 @@ const pad = (n: number) => String(n).padStart(2, "0");
       )}
     </header>
 
-    {hero && (
-      <figure class="case-hero">
-        <Image src={hero} alt={page.title} widths={[640, 1100, 1600, 2200].filter((w) => w <= hero.width)} sizes="(max-width: 1160px) 100vw, 1120px" loading="eager" transition:name={`cover-${page.slug}`} />
+    {tiles.length > 0 && (
+      <figure class="case-hero case-collage" transition:name={`cover-${page.slug}`}>
+        {tiles.map((t) => <Image src={t} alt="" widths={[600, 1100].filter((w) => w <= t.width)} sizes="(max-width: 760px) 50vw, 560px" quality={90} loading="eager" />)}
       </figure>
+    )}
+
+    {heroVideo && (
+      <figure class="case-hero hero-video">
+        <video autoplay muted playsinline preload="auto" poster={heroVideo.poster} aria-label={heroVideo.label} data-start={heroVideo.start ?? 0}><source src={`${heroVideo.src}#t=${heroVideo.start ?? 0}`} type="video/mp4" /></video>
+      </figure>
+    )}
+
+    {!heroVideo && hero && (
+      <figure class:list={["case-hero", { "case-hero-small": hero.width < 1100 }]} style={hero.width < 1100 ? `max-width:${hero.width}px` : undefined}>
+        <Image src={hero} alt={page.title} widths={[640, 1100, 1600, 2200].filter((w) => w <= hero.width)} sizes="(max-width: 1160px) 100vw, 1120px" quality={90} loading="eager" transition:name={`cover-${page.slug}`} />
+      </figure>
+    )}
+
+    {reel.length > 0 && (
+      <section class="reel" aria-label="The hand working">
+        <header class="reel-head">
+          <div><h2>See it work</h2><p>{reel.length} clips · keep scrolling</p></div>
+          <div class="reel-btns"><button type="button" data-dir="-1" aria-label="Previous clips">←</button><button type="button" data-dir="1" aria-label="Next clips">→</button></div>
+        </header>
+        <div class="reel-track">
+          {reel.map((v, n) => (
+            <figure class:list={["reel-slide", { wide: v.wide }]}>
+              <div class:list={["reel-frame", v.crop && `crop-${v.crop}`]}>
+                <video autoplay muted loop playsinline preload={n < 3 ? "auto" : "metadata"} poster={v.poster} aria-label={v.title}><source src={v.src} type="video/mp4" /></video>
+              </div>
+              <figcaption><span class="reel-count">{pad(n + 1)} / {pad(reel.length)}</span><h3>{v.title}</h3><p>{v.text}</p></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
     )}
 
     {introHtml && <div class="case-intro prose" set:html={introHtml} />}
@@ -77,3 +111,29 @@ const pad = (n: number) => String(n).padStart(2, "0");
     </nav>
   </article>
 </Layout>
+
+<script>
+  // play only the clips on screen; they stay muted and looping, like a GIF
+  const start = () => {
+    const vids = document.querySelectorAll<HTMLVideoElement>(".reel video");
+    if (!vids.length) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }), { threshold: 0.35 });
+    vids.forEach((v) => { v.muted = true; io.observe(v); });
+    const track = document.querySelector<HTMLElement>(".reel-track");
+    document.querySelectorAll<HTMLButtonElement>(".reel-btns button").forEach((b) =>
+      b.addEventListener("click", () => track?.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.8, behavior: "smooth" })));
+  };
+  document.addEventListener("astro:page-load", start);
+
+  // hero video: silent, always playing, looping from its start point (skips the intro)
+  document.addEventListener("astro:page-load", () => {
+    const v = document.querySelector<HTMLVideoElement>(".hero-video video");
+    if (!v) return;
+    const start = Number(v.dataset.start) || 0;
+    v.muted = true;
+    v.addEventListener("ended", () => { v.currentTime = start; v.play().catch(() => {}); });
+  });
+</script>
