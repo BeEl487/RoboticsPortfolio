@@ -110,7 +110,7 @@ export const pages = [
     title: "FTC", category: "Competition robotics", date: "Sydney North Qualifier 2025",
     deck: "Captain and lead designer of a swerve robot with an auto-aiming shooter; I designed the intake and transition. 2026 Australia National Champions (Winning Alliance) and Control Award 2nd place at nationals.",
     tags: ["FTC", "Awards"],
-    hero: "ftc/yellowbacks/robot-pit.jpg",
+    hero: "ftc/yellowbacks/nationals-banners.jpg",
   },
   {
     slug: "custom-computer", file: "Custom Computer.md",

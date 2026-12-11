@@ -25,6 +25,8 @@ I've done two FTC seasons at Barker. I started on the **Bluebacks** in 2025. In 
 
 <div class="fig-grid "><figure><img src="images/ftc/yellowbacks/nationals-robot.jpg" alt="The 11143 robot with the National Championship Winner banner and both award plaques" loading="lazy" /><figcaption>National Champions, with the Winning Alliance and Control Award plaques</figcaption></figure><figure><img src="images/ftc/yellowbacks/nationals-final.jpg" alt="Scoreboard for Playoff Match 14: Alliance 3 (18359 and 11143) wins 168 to 136" loading="lazy" /><figcaption>The final: our alliance won 168–136</figcaption></figure></div>
 
+<div class="video-grid"><figure><video controls preload="none" poster="images/ftc/yellowbacks/nationals-poster.jpg"><source src="images/ftc/yellowbacks/nationals.mp4" type="video/mp4" /></video><figcaption>11143 at the 2026 Australia National Championship</figcaption></figure></div>
+
 <figure class="fig"><img src="images/ftc/yellowbacks/nationals-awards.jpg" alt="Both alliance robots with the winner banners and award certificates" loading="lazy" /><figcaption>Both alliance robots with the winner banners and certificates</figcaption></figure>
 
 <p><a class="button" href="images/ftc/yellowbacks/11143-Engineering-Portfolio.pdf" download>Download our engineering portfolio (PDF, 16 pages)</a></p>
